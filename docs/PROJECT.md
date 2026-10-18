@@ -55,7 +55,8 @@ Organized by questions. No conclusions drawn yet.
 2. **5-HT2A effects on L5 cells:** Which cell types, compartments, magnitudes, currents/receptors? Extract numbers into the params table with source and confidence.
 3. **Thalamic side:** Which populations are relevant (higher-order, intralaminar)? What models exist for thalamic relay cells? What is known about their synapses onto layer 1 and about presynaptic 5-HT2A effects?
 4. **Existing computational work:** What has already been modelled on apical drive and thalamocortical loops? What can be reused rather than built?
-5. **Scale needed:** How many cells and synapses does a meaningful column or loop require?
+5. **How to drive the network:** What type of input should I use?
+6. **Scale needed:** How many cells and synapses does a meaningful column or loop require?
 
 **Outputs:** a note per paper in `docs/literature/`, a params table with sources and confidence, a gap list, and a one-page answer to *"what can this model test that isn't already known?"*
 
@@ -106,30 +107,37 @@ Decide whether to iterate, extend, or write up.
 
 ```
 L5bPCmodelsEH/
-├── README.md
+├── .gitignore
 ├── requirements.txt
-├── docs/                  # PROJECT.md, DECISIONS.md, backlog.md, literature/
-├── thirdparty/hay2011/    # original Hay model, unmodified
-├── legacy/                # old scripts, reference only
+├── .venv/                   # virtual environment
+├── docs/                    # PROJECT.md, DECISIONS.md, backlog.md, literature/
+│   ├── BACKLOG.md
+│   ├── DECISIONS.md
+│   ├── LEGACY_README.md
+│   ├── PROJECT.md
+│   ├── README.md
+│   └── SOURCE.md
+├── thirdparty/hay2011/      # original Hay model, unmodified
+├── legacy/                  # old scripts, reference only
+│   ├── hay.py
+│   ├── hayneuron.py
+│   ├── network.py
+│   ├── Synapse_test.py
+│   └── tools.py
 ├── src/
-│   ├── cells/hay_wrapper.py
-│   └── protocols/hay_protocols.py
-└── tests/                 # test_baseline.py, test_hay_protocols.py
+│   ├── cells/
+│   │   └── hay_wrapper.py
+│   └── protocols/
+│       └── hay_protocols.py
+└── tests/                   # test_baseline.py, test_hay_protocols.py
+    ├── test_baseline.py
+    └── test_hay_protocols.py
 
 ```
 
 Every run saves its config, random seed and git commit hash with its results.
 
 ## 8. Status _(update at the end of each session)_
-
-- Current phase: 0 (Reset and framework), finishing
-- Last updated: 2026-10-14
-- Done so far: repo, environment, Hay wrapper, step and BAC protocols
-  reproduced in Python; step count matches the original demo exactly
-- Blocked / open questions: end product and time per week still TBD (section 1)
-- Next concrete task: compare with paper Fig 4, fresh-clone test, then Phase 1
-
-## 9. Decision log _(newest first; full detail in `docs/DECISIONS.md`)_
 
 - **Current phase:** 1 (Literature research), just started
 - **Last updated:** 16.10.2026
@@ -142,10 +150,26 @@ Every run saves its config, random seed and git commit hash with its results.
   3. Thalamic side (relay cell models, layer 1 synapses): not started
   4. Existing computational work on apical drive / thalamocortical loops: not started
   5. Scale needed (cells, synapses): not started
-- **Timebox for Phase 1:** until <date you choose>
+- **Timebox for Phase 1:** until 08.11.2026
 - **Blocked / open questions:** -
 - **Next concrete task:** read Hay et al. 2011 and write
   docs/literature/hay2011.md using the paper template (group 1)
+
+
+## 9. Decision log _(newest first; full detail in `docs/DECISIONS.md`)_
+
+- 2026-10-10: No separate audit document. The five legacy scripts were reviewed
+  in chat; warnings are kept in the notes file in legacy/. Reusable parts:
+  hayneuron.py -> src/cells/hay_wrapper.py, tools.py -> src/tools.py.
+- 2026-10-10: Hay model kept unmodified in thirdparty/hay2011/; all changes go
+  in our own wrapper in src/.
+- 2026-10-10: Environment pinned with requirements.txt (Python 3.12.7,
+  NEURON 9.0.1, numpy 2.5.1, matplotlib 3.11.1); conda is not used.
+- 2026-10-10: Simulator: NEURON throughout (previously undecided between
+  NEURON and Brian2).
+- 2026-10-10: Literature review precedes scientific scoping and acceptance
+  criteria.
+- 2026-10-16: Updated the repo structure tree
 
 ## Appendix: Task card template and Glossary
 
