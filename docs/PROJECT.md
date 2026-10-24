@@ -56,7 +56,7 @@ Organized by questions. No conclusions drawn yet.
 3. **Thalamic side:** Which populations are relevant (higher-order, intralaminar)? What models exist for thalamic relay cells? What is known about their synapses onto layer 1 and about presynaptic 5-HT2A effects?
 4. **Existing computational work:** What has already been modelled on apical drive and thalamocortical loops? What can be reused rather than built?
 5. **How to drive the network:** What type of input should I use?
-6. **Scale needed:** How many cells and synapses does a meaningful column or loop require?
+**Scale needed:** How many cells and synapses does a meaningful column or loop require?
 
 **Outputs:** a note per paper in `docs/literature/`, a params table with sources and confidence, a gap list, and a one-page answer to *"what can this model test that isn't already known?"*
 
@@ -140,20 +140,19 @@ Every run saves its config, random seed and git commit hash with its results.
 ## 8. Status _(update at the end of each session)_
 
 - **Current phase:** 1 (Literature research), just started
-- **Last updated:** 16.10.2026
+- **Last updated:** 18.10.2026
 - **Phase 0:** complete. Wrapper and protocols reproduce the original Hay
   demos (step at 0.793 nA = 27 spikes, exact match; BAC plots look like
   paper Fig 4A); a fresh clone builds and passes both tests.
 - **Phase 1 progress** (details in docs/literature/):
-  1. L5 cell models (Hay et al. 2011 and alternatives): not started
+  1. L5 cell models (Hay et al. 2011 and alternatives): Hay et al. 2011 finished. Alternatives not started yet. 
   2. 5-HT2A effects on L5 cells (numbers for params table): not started
   3. Thalamic side (relay cell models, layer 1 synapses): not started
   4. Existing computational work on apical drive / thalamocortical loops: not started
   5. Scale needed (cells, synapses): not started
 - **Timebox for Phase 1:** until 08.11.2026
 - **Blocked / open questions:** -
-- **Next concrete task:** read Hay et al. 2011 and write
-  docs/literature/hay2011.md using the paper template (group 1)
+- **Next concrete task:** find alternatives for Hay et al. 2011 and better understand limitations of the Hay neuron. 
 
 
 ## 9. Decision log _(newest first; full detail in `docs/DECISIONS.md`)_

@@ -28,9 +28,9 @@ STEP_AMPLITUDES_NA = (0.619, 0.793, 1.507)
 
 # Fill in from the original demo console ("spike count = N") or from the paper.
 REFERENCE = {
-    "step_0.619_spikes": None,
-    "step_0.793_spikes": None,
-    "step_1.507_spikes": None,
+    "step_0.619_spikes": 22,
+    "step_0.793_spikes": 27,
+    "step_1.507_spikes": 39,
 }
 REFERENCE_TOLERANCE = 0  # 0 = exact match (right for the original-demo count)
 
