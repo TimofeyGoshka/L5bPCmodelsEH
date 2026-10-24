@@ -140,23 +140,24 @@ Every run saves its config, random seed and git commit hash with its results.
 ## 8. Status _(update at the end of each session)_
 
 - **Current phase:** 1 (Literature research), just started
-- **Last updated:** 18.10.2026
+- **Last updated:** 24.10.2026
 - **Phase 0:** complete. Wrapper and protocols reproduce the original Hay
   demos (step at 0.793 nA = 27 spikes, exact match; BAC plots look like
   paper Fig 4A); a fresh clone builds and passes both tests.
 - **Phase 1 progress** (details in docs/literature/):
-  1. L5 cell models (Hay et al. 2011 and alternatives): Hay et al. 2011 finished. Alternatives not started yet. 
+  1. L5 cell models (Hay et al. 2011 and alternatives): Hay et al. 2011 finished. Alternatives finished, Hay chosen. 
   2. 5-HT2A effects on L5 cells (numbers for params table): not started
   3. Thalamic side (relay cell models, layer 1 synapses): not started
   4. Existing computational work on apical drive / thalamocortical loops: not started
   5. Scale needed (cells, synapses): not started
 - **Timebox for Phase 1:** until 08.11.2026
 - **Blocked / open questions:** -
-- **Next concrete task:** find alternatives for Hay et al. 2011 and better understand limitations of the Hay neuron. 
+- **Next concrete task:** Group 2 questions. 
 
 
 ## 9. Decision log _(newest first; full detail in `docs/DECISIONS.md`)_
 
+- 2026-10-24: Confirmed retaining Hay et al. (2011) as the baseline cell model rather than seeking alternative models.
 - 2026-10-10: No separate audit document. The five legacy scripts were reviewed
   in chat; warnings are kept in the notes file in legacy/. Reusable parts:
   hayneuron.py -> src/cells/hay_wrapper.py, tools.py -> src/tools.py.

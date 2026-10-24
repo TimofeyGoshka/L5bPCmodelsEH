@@ -1,3 +1,5 @@
+## 2026-10-24: Hay et al. locked in. 
+ Confirmed retaining Hay et al. (2011) as the baseline cell model rather than seeking alternative models. It provides the gold-standard biophysical active dendrite framework; 5-HT2A receptor mechanisms will be implemented as custom parameter modifications in our wrapper during Phase 2.
 ## 2026-10-14: Protocols use CVode like the originals
 run_step_protocol and run_bac_protocol use the variable time step with
 default tolerances, copying the original hoc scripts. This gave an exact
