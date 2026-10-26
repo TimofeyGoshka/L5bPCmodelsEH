@@ -1,3 +1,4 @@
+- Receptor cross-talk
 - Replace index-based synapse placement with compartment and distance-based
   placement (Phase 2/3; the old scripts took the first N sections in list order)
 - Decide current-injection EPSP (epsp.mod) vs conductance synapses for
