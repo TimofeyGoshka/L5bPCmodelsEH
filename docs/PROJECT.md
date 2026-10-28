@@ -140,19 +140,16 @@ Every run saves its config, random seed and git commit hash with its results.
 ## 8. Status _(update at the end of each session)_
 
 - **Current phase:** 1 (Literature research), just started
-- **Last updated:** 24.10.2026
-- **Phase 0:** complete. Wrapper and protocols reproduce the original Hay
-  demos (step at 0.793 nA = 27 spikes, exact match; BAC plots look like
-  paper Fig 4A); a fresh clone builds and passes both tests.
+- **Last updated:** 26.10.2026
 - **Phase 1 progress** (details in docs/literature/):
   1. L5 cell models (Hay et al. 2011 and alternatives): Hay et al. 2011 finished. Alternatives finished, Hay chosen. 
-  2. 5-HT2A effects on L5 cells (numbers for params table): not started
+  2. 5-HT2A effects on L5 cells (numbers for params table): Read and noted the paper on 5HT2A receptor biophysics. 
   3. Thalamic side (relay cell models, layer 1 synapses): not started
   4. Existing computational work on apical drive / thalamocortical loops: not started
   5. Scale needed (cells, synapses): not started
 - **Timebox for Phase 1:** until 08.11.2026
 - **Blocked / open questions:** -
-- **Next concrete task:** Group 2 questions. 
+- **Next concrete task:** Find exact numbers for the simualtion of the 2A receptors. 
 
 
 ## 9. Decision log _(newest first; full detail in `docs/DECISIONS.md`)_
