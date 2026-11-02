@@ -31,7 +31,7 @@ Shared Signaling with Acetylcholine:
 
    ## What this changes for our model (or "nothing")
 
-   - Now we know waht are the mechanisms of 2A receptors and can simulate them. 
+   - Now we know what are the mechanisms of 2A receptors and can simulate them. 
 
    ## Open questions it raises
    - What are the exact parametres? 

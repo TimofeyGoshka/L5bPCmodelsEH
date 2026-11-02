@@ -54,8 +54,10 @@ Organized by questions. No conclusions drawn yet.
 1. **L5 cell models:** What does the Hay et al. model reproduce about apical-basal coupling and burst firing, and where does it fall short? How do ET cells differ from other L5 types? Are there better-suited models?
 2. **5-HT2A effects on L5 cells:** Which cell types, compartments, magnitudes, currents/receptors? Extract numbers into the params table with source and confidence.
 3. **Thalamic side:** Which populations are relevant (higher-order, intralaminar)? What models exist for thalamic relay cells? What is known about their synapses onto layer 1 and about presynaptic 5-HT2A effects?
-4. **Existing computational work:** What has already been modelled on apical drive and thalamocortical loops? What can be reused rather than built?
-5. **How to drive the network:** What type of input should I use?
+4. **Architecture of the network:** Wha tneurons are inbetween of 5LP and thalamic populations, how to simulate the flow of the information between those populations? how to simualte interneurons correctly? 
+5. **Connections:** How to connect the neurons with each other? 
+6. **Existing computational work:** What has already been modelled on apical drive and thalamocortical loops? What can be reused rather than built?
+7. **How to drive the network:** What type of input should I use?
 **Scale needed:** How many cells and synapses does a meaningful column or loop require?
 
 **Outputs:** a note per paper in `docs/literature/`, a params table with sources and confidence, a gap list, and a one-page answer to *"what can this model test that isn't already known?"*
@@ -149,11 +151,12 @@ Every run saves its config, random seed and git commit hash with its results.
   5. Scale needed (cells, synapses): not started
 - **Timebox for Phase 1:** until 08.11.2026
 - **Blocked / open questions:** -
-- **Next concrete task:** Find exact numbers for the simualtion of the 2A receptors. 
+- **Next concrete task:** Find exact numbers for the simualtion of the 2A receptors. Read Jakab & Goldman-Rakic (1998). 
 
 
 ## 9. Decision log _(newest first; full detail in `docs/DECISIONS.md`)_
 
+- Added recearch groups 4 and 5 to the recearch plan. 
 - 2026-10-24: Confirmed retaining Hay et al. (2011) as the baseline cell model rather than seeking alternative models.
 - 2026-10-10: No separate audit document. The five legacy scripts were reviewed
   in chat; warnings are kept in the notes file in legacy/. Reusable parts:

@@ -1,3 +1,5 @@
+## 2026-10-28: Added two more recearch question groups
+ I decided that it is also important to ask about the connectivity between neurons and the way 5LP neurons form connections with the thalamic population. Added  those two question groups tp the recearch plan. 
 ## 2026-10-24: Hay et al. locked in. 
  Confirmed retaining Hay et al. (2011) as the baseline cell model rather than seeking alternative models. It provides the gold-standard biophysical active dendrite framework; 5-HT2A receptor mechanisms will be implemented as custom parameter modifications in our wrapper during Phase 2.
 ## 2026-10-14: Protocols use CVode like the originals

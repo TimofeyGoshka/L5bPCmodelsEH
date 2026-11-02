@@ -1,4 +1,5 @@
 - Receptor cross-talk
+- ## Simulate 5HT effects in others non pyramidal cells
 - Structural spine growth over time with 5HT2A similation
 - Replace index-based synapse placement with compartment and distance-based
   placement (Phase 2/3; the old scripts took the first N sections in list order)
