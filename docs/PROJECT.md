@@ -58,7 +58,7 @@ Organized by questions. No conclusions drawn yet.
 5. **Connections:** How should the neurons be connected to each other? Include synaptic conductance values (in µS), checked against the literature.
 6. **Existing computational work:** What has already been modelled on apical drive and thalamocortical loops? What can be reused rather than built?
 7. **Driving the network:** What type of input should be used?
-8. **Scale:** How many cells and synapses does a meaningful column or loop require?
+8. **Scale:** Given in-degrees from questions 3-5 and the input model from question 7, how many simulated cells does each level of the ladder need?
 
 **Outputs:** a note per paper in `docs/literature/`, a params table (`docs/params.md`) with sources and confidence, a gap list, and a one-page answer to *"what can this model test that isn't already known?"*
 
