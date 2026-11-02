@@ -1,7 +1,18 @@
-## 2026-10-28: Added two more recearch question groups
- I decided that it is also important to ask about the connectivity between neurons and the way 5LP neurons form connections with the thalamic population. Added  those two question groups tp the recearch plan. 
-## 2026-10-24: Hay et al. locked in. 
- Confirmed retaining Hay et al. (2011) as the baseline cell model rather than seeking alternative models. It provides the gold-standard biophysical active dendrite framework; 5-HT2A receptor mechanisms will be implemented as custom parameter modifications in our wrapper during Phase 2.
+## 2026-11-02: Phase 1 timebox extended; housekeeping
+Research questions 3 to 8 have not started and time is 3 h/week, so the end of Phase 1 moves from 2026-11-08 to 2026-12-13 (an estimate; revisit at the weekly review). Also decided: ISO dates throughout; session start/end prompt templates removed from PROJECT.md (not used); params table lives in `docs/params.md`; the PROJECT.md decision log is reduced to standing decisions, as decided on 2026-10-14.
+
+## 2026-10-28: Added two more research question groups
+I decided that it is also important to ask about the connectivity between neurons and the way L5 ET neurons form connections with the thalamic population. Added those two question groups to the research plan (questions 4 and 5).
+
+## 2026-10-26: Jakab & Goldman-Rakic (1998) review completed
+Anatomical review finished (`docs/literature/jakab_1998_summary.md`). It gives qualitative staining only, peaking on proximal apical trunks, which conflicts with functional models that put the weight on distal tufts in layer 1. Stephens et al. (2018) and Barkai et al. (2022) set as next priority to bridge anatomical receptor distribution with functional channel modulation. Open: the spatial weighting profile.
+
+## 2026-10-24: Hay et al. locked in
+Confirmed retaining Hay et al. (2011) as the baseline cell model rather than seeking alternative models. It provides the gold-standard biophysical active dendrite framework; 5-HT2A receptor mechanisms will be implemented as custom parameter modifications in our wrapper during implementation (Phase 3).
+
+## 2026-10-16: Repo structure tree updated
+Tree in PROJECT.md section 7 updated to match the repo.
+
 ## 2026-10-14: Protocols use CVode like the originals
 run_step_protocol and run_bac_protocol use the variable time step with
 default tolerances, copying the original hoc scripts. This gave an exact
