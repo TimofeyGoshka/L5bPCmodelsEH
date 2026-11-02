@@ -35,7 +35,7 @@ Open points the paper itself leaves unresolved: the location of the postsynaptic
 ## 4. Phases
 
 ### Phase 0: Reset and framework _(timebox: ~1 week, adjust)_
--- [x] Create repo structure, requirements.txt, .gitignore
+- [x] Create repo structure, requirements.txt, .gitignore
 - [x] Compile NEURON mechanisms (nrnivmodl in thirdparty/hay2011/mod)
 - [x] Review existing code (notes in legacy/README.md)
 - [x] Freeze feature additions; ideas go to docs/backlog.md
@@ -54,7 +54,7 @@ Organized by questions. No conclusions drawn yet.
 1. **L5 cell models:** What does the Hay et al. model reproduce about apical-basal coupling and burst firing, and where does it fall short? How do ET cells differ from other L5 types? Are there better-suited models?
 2. **5-HT2A effects on L5 cells:** Which cell types, compartments, magnitudes, currents/receptors? Extract numbers into the params table with source and confidence.
 3. **Thalamic side:** Which populations are relevant (higher-order, intralaminar)? What models exist for thalamic relay cells? What is known about their synapses onto layer 1 and about presynaptic 5-HT2A effects?
-4. **Architecture of the network:** Wha tneurons are inbetween of 5LP and thalamic populations, how to simulate the flow of the information between those populations? how to simualte interneurons correctly? 
+4. **Architecture of the network:** What neurons are inbetween of 5LP and thalamic populations, how to simulate the flow of the information between those populations? how to simulate interneurons correctly? 
 5. **Connections:** How to connect the neurons with each other? 
 6. **Existing computational work:** What has already been modelled on apical drive and thalamocortical loops? What can be reused rather than built?
 7. **How to drive the network:** What type of input should I use?
@@ -106,8 +106,6 @@ Decide whether to iterate, extend, or write up.
 - Have both AIs critique this file's Status section.
 
 ## 7. Repo structure
-
-```
 L5bPCmodelsEH/
 ├── .gitignore
 ├── requirements.txt
@@ -132,76 +130,46 @@ L5bPCmodelsEH/
 │   └── protocols/
 │       └── hay_protocols.py
 └── tests/                   # test_baseline.py, test_hay_protocols.py
-    ├── test_baseline.py
-    └── test_hay_protocols.py
-
-```
+├── test_baseline.py
+└── test_hay_protocols.py
 
 Every run saves its config, random seed and git commit hash with its results.
 
 ## 8. Status _(update at the end of each session)_
 
-- **Current phase:** 1 (Literature research), just started
+- **Current phase:** 1 (Literature research)
 - **Last updated:** 26.10.2026
 - **Phase 1 progress** (details in docs/literature/):
   1. L5 cell models (Hay et al. 2011 and alternatives): Hay et al. 2011 finished. Alternatives finished, Hay chosen. 
-  2. 5-HT2A effects on L5 cells (numbers for params table): Read and noted the paper on 5HT2A receptor biophysics. 
+  2. 5-HT2A effects on L5 cells (numbers for params table): Anatomical spatial distribution rules completed via Jakab & Goldman-Rakic (1998) (`docs/literature/jakab_1998_summary.md`).
   3. Thalamic side (relay cell models, layer 1 synapses): not started
   4. Existing computational work on apical drive / thalamocortical loops: not started
   5. Scale needed (cells, synapses): not started
 - **Timebox for Phase 1:** until 08.11.2026
-- **Blocked / open questions:** -
-- **Next concrete task:** Find exact numbers for the simualtion of the 2A receptors. Read Jakab & Goldman-Rakic (1998). 
+- **Blocked / open questions:** Resolving spatial weighting profiles between anatomical proximal apical trunk staining (Jakab & Goldman-Rakic 1998) vs. functional distal apical tuft excitation/gating (Stephens et al. 2018; Aghajanian & Marek 1997/1999).
+- **Next concrete task:** Review functional/computational literature (**Stephens et al. 2018**, **Barkai et al. 2022**, and **Aghajanian & Marek 1997/1999**) to extract quantitative conductance shifts ($\bar{g}_{NSCC}$, $\bar{g}_{Im}$) and functional distal weighting rules for NEURON parameter integration.
 
 
 ## 9. Decision log _(newest first; full detail in `docs/DECISIONS.md`)_
 
-- Added recearch groups 4 and 5 to the recearch plan. 
+- 2026-10-26: Completed Jakab & Goldman-Rakic (1998) anatomical review (`docs/literature/jakab_1998_summary.md`). Set Stephens et al. (2018) and Barkai et al. (2022) as next priority to bridge anatomical receptor distribution with functional electrophysiological channel modulation.
+- 2026-10-24: Added research groups 4 and 5 to the research plan.
 - 2026-10-24: Confirmed retaining Hay et al. (2011) as the baseline cell model rather than seeking alternative models.
-- 2026-10-10: No separate audit document. The five legacy scripts were reviewed
-  in chat; warnings are kept in the notes file in legacy/. Reusable parts:
-  hayneuron.py -> src/cells/hay_wrapper.py, tools.py -> src/tools.py.
-- 2026-10-10: Hay model kept unmodified in thirdparty/hay2011/; all changes go
-  in our own wrapper in src/.
-- 2026-10-10: Environment pinned with requirements.txt (Python 3.12.7,
-  NEURON 9.0.1, numpy 2.5.1, matplotlib 3.11.1); conda is not used.
-- 2026-10-10: Simulator: NEURON throughout (previously undecided between
-  NEURON and Brian2).
-- 2026-10-10: Literature review precedes scientific scoping and acceptance
-  criteria.
-- 2026-10-16: Updated the repo structure tree
+- 2026-10-10: No separate audit document. The five legacy scripts were reviewed in chat; warnings are kept in the notes file in legacy/. Reusable parts: hayneuron.py -> src/cells/hay_wrapper.py, tools.py -> src/tools.py.
+- 2026-10-10: Hay model kept unmodified in thirdparty/hay2011/; all changes go in our own wrapper in src/.
+- 2026-10-10: Environment pinned with requirements.txt (Python 3.12.7, NEURON 9.0.1, numpy 2.5.1, matplotlib 3.11.1); conda is not used.
+- 2026-10-10: Simulator: NEURON throughout (previously undecided between NEURON and Brian2).
+- 2026-10-10: Literature review precedes scientific scoping and acceptance criteria.
+- 2026-10-16: Updated the repo structure tree.
 
 ## Appendix: Task card template and Glossary
 
-```
-# Task: <short name>
-Phase / level: 
-Goal (one sentence): 
-Inputs (files, params, papers): 
-Out of scope (what NOT to add): 
-Acceptance test (how we know it's done): 
-Params touched and their source/status: 
-Branch: 
-Notes / result: 
-```
-
-```
-Glossary and key context (read this first, AI assistants, ask for any context or files if needed)
-
-- Hay et al. 2011: published model of a layer 5b pyramidal cell (ModelDB
-  3343), used unmodified in thirdparty/hay2011/. Our code loads it through
-  src/cells/hay_wrapper.py.
-- BAC firing (Hay Fig 4A): a 5 ms somatic pulse (1.9 nA) paired 5 ms later
-  with an EPSP-like current (0.5 nA) at a distal apical site (620 um from
-  the soma) produces a burst with a dendritic calcium spike. In Python:
-  run_bac_protocol (src/protocols/hay_protocols.py). Our result: pulse
-  alone 1 spike, current alone 0, both 3.
-- Step-current firing (Hay Fig 4B): a 2000 ms somatic step. Amplitudes
-  0.619 / 0.793 / 1.507 nA gave 22 / 27 / 39 spikes in our reproduction;
-  the 0.793 nA count (27) matches the original GUI demo exactly.
-- ET cells: extratelencephalic layer 5 pyramidal cells, the cell type
-  the hypothesis is about.
-- The hypothesis paper is docs/literature/Hypercontextualisation_NBR_submit.docx.
-- Tests: tests/test_baseline.py and tests/test_hay_protocols.py.
-
-```
+Task: 
+Phase / level:
+Goal (one sentence):
+Inputs (files, params, papers):
+Out of scope (what NOT to add):
+Acceptance test (how we know it's done):
+Params touched and their source/status:
+Branch:
+Notes / result:
