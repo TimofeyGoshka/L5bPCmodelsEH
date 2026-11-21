@@ -139,19 +139,27 @@ Every run saves its config, random seed and git commit hash with its results.
 ## 8. Status _(update at the end of each session)_
 
 - **Current phase:** 1 (Literature research)
-- **Last updated:** 2026-11-02
+- **Last updated:** 2026-11-21
 - **Timebox for Phase 1:** until 2026-12-13 (extended from 2026-11-08)
 - **Phase 1 progress** (numbering follows section 4; details in `docs/literature/`):
   1. L5 cell models: done. Hay et al. 2011 reviewed, alternatives reviewed, Hay retained.
-  2. 5-HT2A effects on L5 cells: in progress. Anatomical spatial distribution rules done via Jakab & Goldman-Rakic (1998) (`docs/literature/jakab_1998_summary.md`). Stephens et al. (2018) read to identify which conductances to alter; no note on file, so the values are not yet in `docs/params.md`. Barkai et al. (2022) and Aghajanian & Marek (1997/1999) pending.
-  3. Thalamic side: not started
+  2. 5-HT2A effects on L5 cells: in progress. Read: Jakab & Goldman-Rakic 1998 (receptor distribution, qualitative) and Stephens et al. 2018 (mechanisms). `docs/params.md` started with first rows; most values still open. Priority reading is listed in the one-pager (Shao 2025, Aghajanian & Marek 1997, Liu & Aghajanian 2008, systematic review of psychedelic electrophysiology).
+  3. Thalamic side: not started. First paper: Barre et al. 2016.
   4. Architecture of the network: not started
   5. Connections: not started
   6. Existing computational work: not started
   7. Driving the network: not started
   8. Scale: not started
-- **Blocked / open questions:** Spatial weighting profile of 5-HT2A effects: anatomical proximal apical trunk staining (Jakab & Goldman-Rakic 1998) vs. functional distal apical tuft excitation/gating (Stephens et al. 2018; Aghajanian & Marek 1997/1999). Proposed handling: document both profiles with sources in Phase 1, treat them as model variants in Phase 2.
-- **Next concrete task:** Review **Barkai et al. 2022** and **Aghajanian & Marek 1997/1999** for functional distal weighting rules. Then enter the conductance shifts ($\bar{g}_{NSCC}$, $\bar{g}_{Im}$) identified from Stephens et al. 2018 and these papers into `docs/params.md` with source, status and confidence.
+- **One-pager:** v1 is a decision map with seven components. Component 1 (L5 ET cell with its 5-HT2A effect) has its decisions drafted. Components 2 to 7 have reading but no decisions yet. Hypothesis, limitations and predictions sections are stubs.
+- **Findings from the Hay mechanism check (2026-11-18):** the wrapper loads `L5PCbiophys3`. Im exists only in the apical dendrite and is nearly closed below about -50 mV, so scaling it alone cannot reproduce a resting depolarization. The mod set has no NMDA or AMPA synapse (only the current-based `epsp`) and no NSCC mechanism.
+- **Blocked / open questions:**
+  - How to simulate the 5-HT2A effect on the cell: which of Stephens' effectors to include, given the Im finding above. May require our own `.mod` files (NMDA synapse, possibly NSCC or a Kv7-like channel), compiled alongside Hay's without modifying `thirdparty/hay2011/`.
+  - Spatial weighting profile of the effect: proximal trunk staining (Jakab & Goldman-Rakic 1998) vs distal tuft (Aghajanian & Marek; Liu & Aghajanian; later work on distal receptors). Proposed handling: document both profiles with sources in Phase 1, treat them as model variants in Phase 2.
+- **Next concrete task:** Read the P1 papers (Shao 2025; Aghajanian & Marek 1997; Liu & Aghajanian 2008; the systematic review), entering values in `docs/params.md` with figure or table references. Then write the decisions for component 2 (thalamic cells), starting from Barre et al. 2016.
+- **Housekeeping:**
+  - Re-check the spine and presynaptic claims in the Jakab note against the paper.
+  - Clean the Hay note (stray "[cite: 1]", unverified list of studies that adapt the Hay template, and the 27-spike number, which comes from the demo rather than the paper).
+  - Trace where "Barkai et al. 2022" came from; it was not found in searches or in the source paper. Remove it if untraceable.
 
 ## 9. Standing decisions _(current only; history and reasoning in `docs/DECISIONS.md`)_
 
