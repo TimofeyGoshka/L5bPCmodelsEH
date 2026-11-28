@@ -34,7 +34,7 @@ Links were found by search or from the base review's reference list; check detai
 | Jakab & Goldman-Rakic 1998 (re-check spine and presynaptic claims) | read | 1.6 | https://www.pnas.org/doi/10.1073/pnas.95.2.735 |
 | Stephens et al. 2018 | read | 1.4, 1.5 | https://www.frontiersin.org/journals/neural-circuits/articles/10.3389/fncir.2018.00002/pdf |
 | Shao et al. 2025, Nature: PT (ET) neurons in awake mice, calcium transients and firing | **P1** | 1.5, 1.7, 6 | https://alexkwanlab.org/wp-content/uploads/2025/04/shaoNature2025.pdf |
-| Aghajanian & Marek 1997, Neuropharmacology | **P1** | 1.4, 1.6 | doi 10.1016/S0028-3908(97)00051-8 |
+| Aghajanian & Marek 1997, Neuropharmacology | read | 1.4, 1.6 | doi 10.1016/S0028-3908(97)00051-8 |
 | Liu & Aghajanian 2008 (title unchecked): EPSCs mainly from the apical tuft | **P1** | 1.6 | https://pmc.ncbi.nlm.nih.gov/articles/PMC2224217 |
 | Systematic review of psychedelic electrophysiology (bioRxiv 2025): likely source of magnitudes | **P1** | 1.4, 1.5 | https://www.biorxiv.org/content/10.1101/2025.07.05.663289.full.pdf |
 | Carr et al. 2002: sodium current and back-propagating spike reduction | P2 | 1.4 | https://www.jneurosci.org/content/22/16/6846 |
