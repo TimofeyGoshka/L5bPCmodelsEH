@@ -139,11 +139,11 @@ Every run saves its config, random seed and git commit hash with its results.
 ## 8. Status _(update at the end of each session)_
 
 - **Current phase:** 1 (Literature research)
-- **Last updated:** 2026-11-21
+- **Last updated:** 2026-11-28
 - **Timebox for Phase 1:** until 2026-12-13 (extended from 2026-11-08)
 - **Phase 1 progress** (numbering follows section 4; details in `docs/literature/`):
   1. L5 cell models: done. Hay et al. 2011 reviewed, alternatives reviewed, Hay retained.
-  2. 5-HT2A effects on L5 cells: in progress. Read: Jakab & Goldman-Rakic 1998 (receptor distribution, qualitative) and Stephens et al. 2018 (mechanisms). `docs/params.md` started with first rows; most values still open. Priority reading is listed in the one-pager (Shao 2025, Aghajanian & Marek 1997, Liu & Aghajanian 2008, systematic review of psychedelic electrophysiology).
+  2.   2. 5-HT2A effects on L5 cells: in progress. Read: Jakab & Goldman-Rakic 1998 (receptor distribution, qualitative), Stephens et al. 2018 (mechanisms) and Liu & Aghajanian 2008 (tuft cut removes about 80% of 5-HT-evoked EPSCs; P12 in `docs/params.md`). Priority reading is listed in the one-pager (Shao 2025, Aghajanian & Marek 1997, systematic review of psychedelic electrophysiology).
   3. Thalamic side: not started. First paper: Barre et al. 2016.
   4. Architecture of the network: not started
   5. Connections: not started
@@ -159,8 +159,7 @@ Every run saves its config, random seed and git commit hash with its results.
 - **Housekeeping:**
   - Re-check the spine and presynaptic claims in the Jakab note against the paper.
   - Clean the Hay note (stray "[cite: 1]", unverified list of studies that adapt the Hay template, and the 27-spike number, which comes from the demo rather than the paper).
-  - Trace where "Barkai et al. 2022" came from; it was not found in searches or in the source paper. Remove it if untraceable.
-
+  
 ## 9. Standing decisions _(current only; history and reasoning in `docs/DECISIONS.md`)_
 
 - **Simulator:** NEURON throughout.

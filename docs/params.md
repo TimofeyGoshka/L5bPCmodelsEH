@@ -25,6 +25,7 @@ Every parameter and target used by the model, with its source. AI summaries are 
 | P09 | NSCC calcium dependence (which Ca pool, affinity) | Stephens; Hay mod files | open |
 | P10 | Compartment weights for receptor effects (trunk, tuft, obliques, soma and basal, axon) | Jakab; Aghajanian & Marek; later distal-receptor work | open |
 | P11 | Presynaptic scale factor on thalamic release or weight | Barre 2016; Aghajanian & Marek; Lambe & Aghajanian 2001 | open |
+| P12 | Loss of 5-HT-evoked EPSC frequency when the apical tuft is cut off | 23.3 ± 3.2 (intact) to 4.7 ± 2.6 (tuft cut); about 80% reduction; n = 8 neighbouring pairs, P < 0.001 | Hz (EPSC frequency); % | from paper | Liu & Aghajanian 2008, fig 1C | adult male rat mPFC layer V pyramidal cells; 400 µm slices, 32 °C; voltage clamp near rest (about -75 ± 5 mV); bath-applied 5-HT, near-maximal (concentration not given in the text read); tuft cut near the trunk bifurcation | distal apical tuft (vs trunk, obliques, basal) | medium: same species as Hay, but measures spontaneous EPSC frequency (synaptic drive), not an intrinsic effect; 80% is an upper bound on a receptor weighting because the cut also removes tuft synapses; cells not labelled ET | Candidate distal-tuft weighting variant for P10; reference for a separate synaptic component of the 5-HT2A effect |
 
 ## C. Validation targets (not parameters)
 

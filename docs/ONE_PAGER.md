@@ -96,5 +96,4 @@ Links were found by search or from the base review's reference list; check detai
 ## 4. Predictions
 *(stub: Phase 2, with numbers and quantitative tests)*
 
-## Unverified: do not read until traced
-"Barkai et al. 2022": not found in searches or in the base review.
+
