@@ -20,7 +20,7 @@ Links were found by search or from the base review's reference list; check detai
 |---|---|---|
 | 1.1 | Cell model: Hay et al. 2011 | known |
 | 1.2 | Is Hay a fair ET stand-in (input resistance, HCN response, dendritic arbor)? | open |
-| 1.3 | Which receptors and which drug the model represents (5-HT2A alone, or with 5-HT1A; serotonin or a psychedelic) | open |
+| 1.3 | 5-HT2A agonist alone mimicking the psychedelics | known |
 | 1.4 | What the 5-HT2A effect does to the cell: which of Kv7 closure, NSCC, afterdepolarization, and optionally sodium-current reduction. In Hay's cell (biophysics set 3), Im exists only in the apical dendrite and is nearly closed below about -50 mV, so scaling it alone cannot reproduce a resting depolarization | partly known |
 | 1.5 | How big the effect is (~4 mV somatic depolarization from Stephens) and how the activation factor maps to dose | partly known |
 | 1.6 | The 5HT mainly acts on the apical tuft (Liu & Aghajanian 2008), other possibilities tested later. | known |
