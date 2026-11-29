@@ -25,7 +25,7 @@ Links were found by search or from the base review's reference list; check detai
 | 1.5 | How big the effect is (~4 mV somatic depolarization from Stephens) and how the activation factor maps to dose | partly known |
 | 1.6 | The 5HT mainly acts on the apical tuft (Liu & Aghajanian 2008), other possibilities tested later. | known |
 | 1.7 | Steady state or time course | open |
-| 1.8 | Assumptions on species and area (Hay is rat; data come from mouse, rat and primate) | to log |
+| 1.8 | Hay is rat; most other papers are also rats | known |
 
 **Reading**
 | Paper | Status | Feeds | Link |
