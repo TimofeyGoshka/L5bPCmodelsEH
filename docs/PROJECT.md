@@ -9,14 +9,9 @@ Model a cortical column in **NEURON**, centred on the layer 5 extratelencephalic
 **End product:** Paper
 **Time available per week:** 3 hours
 
-## 2. Hypothesis (as stated in the source paper, not yet scoped)
+## 2. Hypothesis 
 
-The paper proposes that 5-HT2A agonism:
-
-1. amplifies apical-dendrite responses in a subset of extratelencephalic (ET) layer 5 cells, and
-2. boosts presynaptic glutamate release from thalamocortical afferents onto those apical dendrites,
-
-together sustaining a cortex → thalamus → apical-tuft loop with more bursting and broader broadcast of cortical information.
+5-HT2A agonism makes the apical dendrites of a subset of layer 5 ET cells more sensitive to their inputs (Mechanism 1). It also boosts glutamate release from thalamocortical terminals onto those apical dendrites by acting on presynaptic 5-HT2A receptors (Mechanism 2). Together this strengthens a loop: ET cell, then thalamus, then layer 1 apical tuft. The cell fires more, with more bursting, and its signal is broadcast widely as context to other cortical areas. The paper’s conclusion is that psychedelics change the relations between representations rather than the representations themselves.
 
 Open points the paper itself leaves unresolved: the location of the postsynaptic effect (tuft, integration zone, oblique dendrites, intracellular receptors), the role of interneurons, and layers 2/3 and 6.
 
