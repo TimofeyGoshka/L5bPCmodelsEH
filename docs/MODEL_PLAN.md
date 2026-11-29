@@ -1,4 +1,4 @@
- # One-page answer: model plan (draft v1, 2026-11-18)
+ # Model plan (draft v1, 2026-11-29)
 
 Structure: for each model component, the **decisions** to make and the **reading** that answers them. The reading parts get deleted once the decisions are made.
 Replaces the earlier skeleton; hypothesis, limitations and predictions sections are stubs, to be redrafted at the end of the session.
