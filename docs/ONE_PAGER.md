@@ -22,7 +22,7 @@ Links were found by search or from the base review's reference list; check detai
 | 1.2 | Is Hay a fair ET stand-in (input resistance, HCN response, dendritic arbor)? | open |
 | 1.3 | 5-HT2A agonist alone mimicking the psychedelics | known |
 | 1.4 | What the 5-HT2A effect does to the cell: which of Kv7 closure, NSCC, afterdepolarization, and optionally sodium-current reduction. In Hay's cell (biophysics set 3), Im exists only in the apical dendrite and is nearly closed below about -50 mV, so scaling it alone cannot reproduce a resting depolarization | partly known |
-| 1.5 | How big the effect is (~4 mV somatic depolarization from Stephens) and how the activation factor maps to dose | partly known |
+| 1.5 | The effect placeholder is ~4 mV somatic depolarization from Stephens and there will be no dose mapping (the goal is to test if there will be any loop at all, so no specific does required) | known |
 | 1.6 | The 5HT mainly acts on the apical tuft (Liu & Aghajanian 2008), other possibilities tested later. | known |
 | 1.7 | Steady state, because simulation is on a short time scale | known |
 | 1.8 | Hay is rat; the 5-HT data mix rat, mouse and primate; areas are mostly mPFC/frontal | known |
