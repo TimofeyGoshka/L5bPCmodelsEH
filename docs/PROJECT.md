@@ -35,18 +35,6 @@ Open points the paper itself leaves unresolved: the location of the postsynaptic
 ## 4. Phases
 
 ### Phase 0: Reset and framework _(done)_
-- [x] Create repo structure, requirements.txt, .gitignore
-- [x] Compile NEURON mechanisms (nrnivmodl in thirdparty/hay2011/mod)
-- [x] Review existing code (notes in legacy/README.md)
-- [x] Freeze feature additions; ideas go to docs/BACKLOG.md
-- [x] Write docs/DECISIONS.md
-- [x] Hay wrapper (src/cells/hay_wrapper.py) and sanity test
-- [x] Reproduce original demos in Python (src/protocols/hay_protocols.py);
-      step count at 0.793 nA matches the original GUI demo exactly (27)
-- [x] Fresh-clone test: clone the repo into a new folder, compile the
-      mechanisms, run both tests
-
-**Exit when:** a clean checkout runs the baseline L5 cell and reproduces a known behaviour, and this file is up to date.
 
 ### Phase 1: Literature research _(timebox: 2026-10-16 to 2026-12-13; extended from 2026-11-08, see `docs/DECISIONS.md`)_
 Organized by questions. No conclusions drawn yet.
