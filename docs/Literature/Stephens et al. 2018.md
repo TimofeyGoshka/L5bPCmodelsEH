@@ -35,3 +35,7 @@ Shared Signaling with Acetylcholine:
 
    ## Open questions it raises
    - What are the exact parametres? 
+
+  ## Link to the paper
+  - https://www.frontiersin.org/journals/neural-circuits/articles/10.3389/fncir.2018.00002/full
+  

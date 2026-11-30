@@ -40,3 +40,6 @@ Full title: Stress blunts serotonin- and hypocretin-evoked EPSCs in prefrontal c
 - Are the receptors driving these EPSCs on the pyramidal cell's tuft, on presynaptic terminals, or on other cells?
 - If the source is a deep-layer subset of cells (Béïque 2007), is that subset the ET population the hypothesis needs?
 - Do the layer II/III results (low 5-HT responses, no hypocretin response; Lambe 2000, Lambe & Aghajanian 2003) matter for the model's layer 2/3 question?
+
+## Link to the paper
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC2224217/

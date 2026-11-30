@@ -14,7 +14,7 @@ Why I read it: Establishes our baseline single-cell L5b model, its morphological
 - Step-current baseline validation: 0.793 nA step giving 27 spikes (matching our reproduction script).
 
 ## Limitations / what it does not show
-- **Built on generic thick-tufted L5b data:** It does not explicitly differentiate between extratelencephalic (ET) and intratelencephalic (IT) L5 projection subtypes, whereas our hypothesis specifically focuses on subcortically-projecting ET neurons[cite: 1].
+- **Built on generic thick-tufted L5b data:** It does not explicitly differentiate between extratelencephalic (ET) and intratelencephalic (IT) L5 projection subtypes, whereas our hypothesis specifically focuses on subcortically-projecting ET neurons.
 - **No receptor or neuromodulatory mechanisms:** The model is purely biophysical and electrical; it contains zero built-in serotonin or 5-HT2A receptor conductance dynamics out-of-the-box.
 
 ## What this changes for our model (or "nothing")
