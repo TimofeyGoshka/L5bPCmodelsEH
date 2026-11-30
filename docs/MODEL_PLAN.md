@@ -1,4 +1,4 @@
-# One-page answer: model plan (draft v1, 2026-11-18)
+ # Model plan (draft v1, 2026-11-29)
 
 Structure: for each model component, the **decisions** to make and the **reading** that answers them. The reading parts get deleted once the decisions are made.
 Replaces the earlier skeleton; hypothesis, limitations and predictions sections are stubs, to be redrafted at the end of the session.
@@ -8,7 +8,7 @@ Status of reading: **read** · **P1 / P2 / P3** (to read, in priority order) · 
 Links were found by search or from the base review's reference list; check details on the page before relying on them.
 
 ## 1. Hypothesis and justification
-*(stub: to be written at the end of the session, in your own words)*
+5-HT2A agonism makes the apical dendrites of a subset of layer 5 ET cells more sensitive to their inputs (Mechanism 1). It also boosts glutamate release from thalamocortical terminals onto those apical dendrites by acting on presynaptic 5-HT2A receptors (Mechanism 2). Together this strengthens a loop: ET cell, then thalamus, then layer 1 apical tuft. The cell fires more, with more bursting, and its signal is broadcast widely as context to other cortical areas. The paper’s conclusion is that psychedelics change the relations between representations rather than the representations themselves.
 
 ## 2. Model plan by component
 
@@ -20,12 +20,12 @@ Links were found by search or from the base review's reference list; check detai
 |---|---|---|
 | 1.1 | Cell model: Hay et al. 2011 | known |
 | 1.2 | Is Hay a fair ET stand-in (input resistance, HCN response, dendritic arbor)? | open |
-| 1.3 | Which receptors and which drug the model represents (5-HT2A alone, or with 5-HT1A; serotonin or a psychedelic) | open |
-| 1.4 | What the 5-HT2A effect does to the cell: which of Kv7 closure, NSCC, afterdepolarization, and optionally sodium-current reduction. In Hay's cell (biophysics set 3), Im exists only in the apical dendrite and is nearly closed below about -50 mV, so scaling it alone cannot reproduce a resting depolarization | partly known |
-| 1.5 | How big the effect is (~4 mV somatic depolarization from Stephens) and how the activation factor maps to dose | partly known |
-| 1.6 | Where on the cell it acts: proximal trunk, distal tuft or uniform apical; default plus variants for Phase 2 | open |
-| 1.7 | Steady state or time course | open |
-| 1.8 | Assumptions on species and area (Hay is rat; data come from mouse, rat and primate) | to log |
+| 1.3 | 5-HT2A agonist alone mimicking the psychedelics like psilocin | known |
+| 1.4 | 1.4: First implementation: scale Im in the apical tuft sections by a factor that falls as a_post rises (no new mod file). Test whether this gives activity-dependent effects (more spikes under drive, little change at rest). Escalate only if the test fails: first a depolarizing cation conductance (NSCC, needs a new mod file), then optionally a persistent sodium boost (check first whether Hay’s mod folder has one). Carr 2002 reports sodium current reduction, so this is a variant, not a default. | partly known |
+| 1.5 | The effect placeholder is ~4 mV somatic depolarization in IT cells from Stephens et al. 2018 and there will be no dose mapping (the goal is to test if there will be any loop at all, so no specific does required) | known |
+| 1.6 | The 5HT mainly acts on the apical tuft (Liu & Aghajanian 2008), other possibilities tested later. | known |
+| 1.7 | Steady state, because simulation is on a short time scale | known |
+| 1.8 | Hay is rat; the 5-HT data mix rat, mouse and primate; areas are mostly mPFC/frontal | known |
 
 **Reading**
 | Paper | Status | Feeds | Link |
@@ -33,9 +33,9 @@ Links were found by search or from the base review's reference list; check detai
 | Hay et al. 2011 | read | 1.1, 1.2 | |
 | Jakab & Goldman-Rakic 1998 (re-check spine and presynaptic claims) | read | 1.6 | https://www.pnas.org/doi/10.1073/pnas.95.2.735 |
 | Stephens et al. 2018 | read | 1.4, 1.5 | https://www.frontiersin.org/journals/neural-circuits/articles/10.3389/fncir.2018.00002/pdf |
-| Shao et al. 2025, Nature: PT (ET) neurons in awake mice, calcium transients and firing | **P1** | 1.5, 1.7, 6 | https://alexkwanlab.org/wp-content/uploads/2025/04/shaoNature2025.pdf |
+| Shao et al. 2025, Nature: PT (ET) neurons in awake mice, calcium transients and firing | read | 1.5, 1.7, 6 | https://alexkwanlab.org/wp-content/uploads/2025/04/shaoNature2025.pdf |
 | Aghajanian & Marek 1997, Neuropharmacology | read | 1.4, 1.6 | doi 10.1016/S0028-3908(97)00051-8 |
-| Liu & Aghajanian 2008 (title unchecked): EPSCs mainly from the apical tuft | **P1** | 1.6 | https://pmc.ncbi.nlm.nih.gov/articles/PMC2224217 |
+| Liu & Aghajanian 2008: EPSCs mainly from the apical tuft | read | 1.6 | https://pmc.ncbi.nlm.nih.gov/articles/PMC2224217 |
 | Systematic review of psychedelic electrophysiology (bioRxiv 2025): likely source of magnitudes | **P1** | 1.4, 1.5 | https://www.biorxiv.org/content/10.1101/2025.07.05.663289.full.pdf |
 | Carr et al. 2002: sodium current and back-propagating spike reduction | P2 | 1.4 | https://www.jneurosci.org/content/22/16/6846 |
 | Stephens, Avesar & Gulledge 2014: activity dependence | P2 | 1.4, and component 5 | https://www.frontiersin.org/articles/10.3389/fncir.2014.00097 |

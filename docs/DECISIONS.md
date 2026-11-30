@@ -1,3 +1,11 @@
+## 2026-11-30
+- 2026-11-30: Model a 5-HT2A agonist effect alone, mimicking a psychedelic (1.3). 5-HT1A left out for now.
+- 2026-11-30: The 5-HT2A effect acts mainly on the apical tuft (1.6); other sites tested later as variants. Basis: Liu & Aghajanian 2008 (upper bound), consistent with the hypothesis paper; not settled (Aghajanian & Marek 1997 hot spots peak at layers IV/Va).
+- 2026-11-30: Steady state, no time course (1.7), because simulations are short.
+- 2026-11-30: Species/area (1.8): Hay is rat; 5-HT data mix rat, mouse and primate, mostly mPFC/frontal.
+- 2026-11-30: Presynaptic (thalamic) effect set aside for now; the postsynaptic effect comes first.
+- 2026-11-30: Removed "Barkai et al. 2022" (untraceable); added Moberg & Takahashi 2022 instead.
+
 ## 2026-11-26: ‘Barkai et al. 2022’ removed; untraceable in searches. 
 Added Moberg & Takahashi 2022 as the review for IT vs ET differences.”
 

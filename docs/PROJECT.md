@@ -9,14 +9,9 @@ Model a cortical column in **NEURON**, centred on the layer 5 extratelencephalic
 **End product:** Paper
 **Time available per week:** 3 hours
 
-## 2. Hypothesis (as stated in the source paper, not yet scoped)
+## 2. Hypothesis 
 
-The paper proposes that 5-HT2A agonism:
-
-1. amplifies apical-dendrite responses in a subset of extratelencephalic (ET) layer 5 cells, and
-2. boosts presynaptic glutamate release from thalamocortical afferents onto those apical dendrites,
-
-together sustaining a cortex → thalamus → apical-tuft loop with more bursting and broader broadcast of cortical information.
+5-HT2A agonism makes the apical dendrites of a subset of layer 5 ET cells more sensitive to their inputs (Mechanism 1). It also boosts glutamate release from thalamocortical terminals onto those apical dendrites by acting on presynaptic 5-HT2A receptors (Mechanism 2). Together this strengthens a loop: ET cell, then thalamus, then layer 1 apical tuft. The cell fires more, with more bursting, and its signal is broadcast widely as context to other cortical areas. The paper’s conclusion is that psychedelics change the relations between representations rather than the representations themselves.
 
 Open points the paper itself leaves unresolved: the location of the postsynaptic effect (tuft, integration zone, oblique dendrites, intracellular receptors), the role of interneurons, and layers 2/3 and 6.
 
@@ -27,7 +22,6 @@ Open points the paper itself leaves unresolved: the location of the postsynaptic
 - **The repo is the memory.** AI chats are disposable; decisions and plans live in files.
 - **Spec before code.** Every coding task has a task card (Appendix A) with an acceptance test.
 - **Realism budget.** A new biological detail is added only if a specific experiment needs it. Everything else goes to `docs/BACKLOG.md`.
-- **Every claim and parameter traces to a source.** Params live in `docs/params.md` and carry a status: `from paper`, `estimated`, or `guess` (see Appendix B). AI summaries are never a source on their own.
 - **Truth comes from tests and sources, not model agreement.** Two AIs agreeing is not evidence.
 - **Small steps, committed often.** One task per branch/chat; run sanity tests after every change.
 - **Simulator:** NEURON throughout (decision logged below).
@@ -35,18 +29,6 @@ Open points the paper itself leaves unresolved: the location of the postsynaptic
 ## 4. Phases
 
 ### Phase 0: Reset and framework _(done)_
-- [x] Create repo structure, requirements.txt, .gitignore
-- [x] Compile NEURON mechanisms (nrnivmodl in thirdparty/hay2011/mod)
-- [x] Review existing code (notes in legacy/README.md)
-- [x] Freeze feature additions; ideas go to docs/BACKLOG.md
-- [x] Write docs/DECISIONS.md
-- [x] Hay wrapper (src/cells/hay_wrapper.py) and sanity test
-- [x] Reproduce original demos in Python (src/protocols/hay_protocols.py);
-      step count at 0.793 nA matches the original GUI demo exactly (27)
-- [x] Fresh-clone test: clone the repo into a new folder, compile the
-      mechanisms, run both tests
-
-**Exit when:** a clean checkout runs the baseline L5 cell and reproduces a known behaviour, and this file is up to date.
 
 ### Phase 1: Literature research _(timebox: 2026-10-16 to 2026-12-13; extended from 2026-11-08, see `docs/DECISIONS.md`)_
 Organized by questions. No conclusions drawn yet.
@@ -83,23 +65,13 @@ Run configured experiments, record in `docs/EXPERIMENTS.md`, compare against pre
 ### Phase 5: Review and write-up
 Decide whether to iterate, extend, or write up.
 
-## 5. Working with AI
-
-| Use | Suggested tool (swap if it works poorly) |
-|---|---|
-| Planning, architecture, code, code review | Claude |
-| Digesting long papers / many files at once | Gemini |
-| Cross-review | Each critiques the other's plan or diff; write results to `docs/REVIEW.md` |
-
-**Free-tier habits:** short chats, one task each; upload files rather than long pastes; never rely on chat history.
-
-## 6. Weekly review (15 min)
+## 5. Weekly review (15 min)
 - What moved? What is blocked?
 - Was anything added without an experiment that needs it? (move it to the backlog)
 - Is the current phase's exit criterion closer?
 - Have both AIs critique this file's Status section.
 
-## 7. Repo structure
+## 6. Repo structure
 
 ```
 L5bPCmodelsEH/
@@ -136,14 +108,14 @@ L5bPCmodelsEH/
 
 Every run saves its config, random seed and git commit hash with its results.
 
-## 8. Status _(update at the end of each session)_
+## 7. Status _(update at the end of each session)_
 
 - **Current phase:** 1 (Literature research)
-- **Last updated:** 2026-11-28
+- **Last updated:** 2026-11-30
 - **Timebox for Phase 1:** until 2026-12-13 (extended from 2026-11-08)
 - **Phase 1 progress** (numbering follows section 4; details in `docs/literature/`):
   1. L5 cell models: done. Hay et al. 2011 reviewed, alternatives reviewed, Hay retained.
-  2.   2. 5-HT2A effects on L5 cells: in progress. Read: Jakab & Goldman-Rakic 1998 (receptor distribution, qualitative), Stephens et al. 2018 (mechanisms) and Liu & Aghajanian 2008 (tuft cut removes about 80% of 5-HT-evoked EPSCs; P12 in `docs/params.md`). Priority reading is listed in the one-pager (Shao 2025, Aghajanian & Marek 1997, systematic review of psychedelic electrophysiology).
+  2. 5-HT2A effects on L5 cells: in progress. Read: Jakab & Goldman-Rakic 1998, Stephens et al. 2018, Liu & Aghajanian 2008, Aghajanian & Marek 1997, Shao et al. 2025, and the hypercontextualisation paper in full. Tuft chosen as the primary site of the effect (working assumption). No millivolt value for 5-HT2A excitation in ET cells found; Shao 2025 gives calcium and firing increases in a subset of PT cells. Remaining priority reading: systematic review of psychedelic electrophysiology, Avesar & Gulledge 2012.
   3. Thalamic side: not started. First paper: Barre et al. 2016.
   4. Architecture of the network: not started
   5. Connections: not started
@@ -155,12 +127,12 @@ Every run saves its config, random seed and git commit hash with its results.
 - **Blocked / open questions:**
   - How to simulate the 5-HT2A effect on the cell: which of Stephens' effectors to include, given the Im finding above. May require our own `.mod` files (NMDA synapse, possibly NSCC or a Kv7-like channel), compiled alongside Hay's without modifying `thirdparty/hay2011/`.
   - Spatial weighting profile of the effect: proximal trunk staining (Jakab & Goldman-Rakic 1998) vs distal tuft (Aghajanian & Marek; Liu & Aghajanian; later work on distal receptors). Proposed handling: document both profiles with sources in Phase 1, treat them as model variants in Phase 2.
-- **Next concrete task:** Read the P1 papers (Shao 2025; Aghajanian & Marek 1997; Liu & Aghajanian 2008; the systematic review), entering values in `docs/params.md` with figure or table references. Then write the decisions for component 2 (thalamic cells), starting from Barre et al. 2016.
+- **Next concrete task:** Measure Hay's input resistance and sag from the wrapper and compare with ET reference values (Stephens et al. 2014) to close 1.2. Then decide 1.4 (effector set) and 1.5 (target for the effect size). Then write the decisions for component 2, starting from Barre et al. 2016.
 - **Housekeeping:**
   - Re-check the spine and presynaptic claims in the Jakab note against the paper.
   - Clean the Hay note (stray "[cite: 1]", unverified list of studies that adapt the Hay template, and the 27-spike number, which comes from the demo rather than the paper).
   
-## 9. Standing decisions _(current only; history and reasoning in `docs/DECISIONS.md`)_
+## 8. Standing decisions _(current only; history and reasoning in `docs/DECISIONS.md`)_
 
 - **Simulator:** NEURON throughout.
 - **Baseline cell:** Hay et al. (2011), kept unmodified in `thirdparty/hay2011/`; all changes go in our wrapper in `src/`. 5-HT2A effects are implemented as parameter modifications in the wrapper during implementation (Phase 3).
@@ -190,25 +162,3 @@ Branch:
 Notes / result:
 ```
 
-## Appendix B: Glossary and conventions
-
-**Param status labels** (used in `docs/params.md`)
-
-| Status | Meaning |
-|---|---|
-| `from paper` | Value taken directly from a cited source |
-| `estimated` | Derived or extrapolated from cited data; say how |
-| `guess` | No source; must be replaced or justified before use in a result |
-
-**Terms**
-
-| Term | Meaning |
-|---|---|
-| 5-HT2A | Serotonin 2A receptor, the target of the hypothesis |
-| ET | Extratelencephalic layer 5 pyramidal cell type |
-| Hay 2011 | Hay et al. (2011) L5b pyramidal cell model, the baseline cell here |
-| Apical tuft | Distal apical dendritic branches in layer 1 |
-| Hypercontextualisation | The source paper's term for enhanced apical (contextual) drive under 5-HT2A agonism |
-| $\bar{g}_{NSCC}$ | Maximal conductance of the non-selective cation current |
-| $\bar{g}_{Im}$ | Maximal conductance of the M-type potassium current |
-| Realism budget | Rule that biological detail is added only when an experiment needs it |
