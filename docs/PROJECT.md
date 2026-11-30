@@ -126,7 +126,7 @@ Every run saves its config, random seed and git commit hash with its results.
 - **Timebox for Phase 1:** until 2026-12-13 (extended from 2026-11-08)
 - **Phase 1 progress** (numbering follows section 4; details in `docs/literature/`):
   1. L5 cell models: done. Hay et al. 2011 reviewed, alternatives reviewed, Hay retained.
-  2.   2. 5-HT2A effects on L5 cells: in progress. Read: Jakab & Goldman-Rakic 1998 (receptor distribution, qualitative), Stephens et al. 2018 (mechanisms) and Liu & Aghajanian 2008 (tuft cut removes about 80% of 5-HT-evoked EPSCs; P12 in `docs/params.md`). Priority reading is listed in the one-pager (Shao 2025, Aghajanian & Marek 1997, systematic review of psychedelic electrophysiology).
+  2.   2. 5-HT2A effects on L5 cells: in progress. Read: Jakab & Goldman-Rakic 1998 (receptor distribution, qualitative), Stephens et al. 2018 (mechanisms) and Liu & Aghajanian 2008 (tuft cut removes about 80% of 5-HT-evoked EPSCs; P12 in `docs/params.md`), Shao 2025, Aghajanian & Marek 1997. 
   3. Thalamic side: not started. First paper: Barre et al. 2016.
   4. Architecture of the network: not started
   5. Connections: not started
