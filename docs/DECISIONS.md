@@ -1,3 +1,51 @@
+## 2026-12-03: Decision 1.2, Is Hay a fair ET stand-in? FAIR WITH CAVEAT
+
+Decision: keep Hay et al. 2011 (unmodified, thirdparty/hay2011/) as the L5 ET cell.
+At the soma it is ET-like in direction and in resting potential, but its input
+resistance is about half and its sag about 1.6-2x the mouse mPFC corticopontine (CPn)
+values. The gap is logged, not tuned away (realism budget).
+
+Measurements (src/protocols/rn_sag_protocol.py; 34 °C via --celsius, because the wrapper
+does not set h.celsius and NEURON's default is 6.3; CVode, checked against the fixed
+step on one trial: identical to 3 decimals; commits and settings in the JSON files):
+
+| Morphology | RMP (mV) | RN (MOhm) | Sag (%) at 20 mV peak | sag step (pA) |
+|---|---|---|---|---|
+| cell1.asc | -77.2 | 41.3 (V-I r2 0.9998) | 25.7 | -464 |
+| cell2.asc | -77.5 | 34.5 | 26.4 | -549 |
+| cell3.asc | not run | | | |
+
+Reference, mouse mPFC CPn (Avesar & Gulledge 2012, n = 17; Stephens et al. 2014, n = 9):
+RMP -76 / -78 mV; RN 78 / 77 MOhm; sag 16 / 13%.
+For contrast, callosal (COM, IT-type) cells: RN 144-188 MOhm, sag about 6%.
+
+Reading:
+- RMP matches (z about -0.4 to +0.3).
+- RN is low by z -1.7 to -2.6; sag is high by z +2.4 to +4.5. (SD derived as
+  SEM x sqrt(n), one model cell against a population: a rough guide, not a test.)
+- The two morphologies differ little (RN 34-41, sag 26), so the gap is not an artefact
+  of choosing cell1; it probably comes from what the cells share: the channel
+  densities and passive parameters of L5PCbiophys3 (Ih is the first suspect, not yet
+  checked in the mechanisms), or from species/area (rat S1 L5b vs mouse mPFC).
+
+Consequences for the model:
+- Set the 5-HT2A effect size in mV (decision 1.5), not in nA. With RN about half of
+  the CPn value, a current taken from mouse data would give roughly half the depolarization.
+- Calibrate synaptic strengths to EPSP amplitudes and firing rates, not to literature
+  conductances (affects params.md and the scale estimate, question 8).
+- Treat the mismatch as parameter uncertainty: test whether the loop result survives
+  varying Ih density / input resistance within a plausible range (backlog).
+- Claims are about a rat-L5b-based model and its qualitative mechanism, not a quantitative
+  match to mouse mPFC ET cells.
+
+Caveats: sag is defined as rebound from peak to steady state, relative to the peak
+amplitude, with 1000 ms steps (our reading of the papers' Methods; step length not
+stated); references are slice recordings at 35-36 °C; the apical tuft was not tested.
+
+Backlog: cell3.asc; Ih-density sensitivity of RN and sag; rat L5b reference values to
+separate species from model defect; fix PROJECT.md line "protocols use CVode like the
+original hoc scripts" (the wrapper uses a fixed step).
+
 ## 2026-11-30
 - 2026-11-30: Model a 5-HT2A agonist effect alone, mimicking a psychedelic (1.3). 5-HT1A left out for now.
 - 2026-11-30: The 5-HT2A effect acts mainly on the apical tuft (1.6); other sites tested later as variants. Basis: Liu & Aghajanian 2008 (upper bound), consistent with the hypothesis paper; not settled (Aghajanian & Marek 1997 hot spots peak at layers IV/Va).
