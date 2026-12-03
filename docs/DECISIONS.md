@@ -42,10 +42,6 @@ Caveats: sag is defined as rebound from peak to steady state, relative to the pe
 amplitude, with 1000 ms steps (our reading of the papers' Methods; step length not
 stated); references are slice recordings at 35-36 °C; the apical tuft was not tested.
 
-Backlog: cell3.asc; Ih-density sensitivity of RN and sag; rat L5b reference values to
-separate species from model defect; fix PROJECT.md line "protocols use CVode like the
-original hoc scripts" (the wrapper uses a fixed step).
-
 ## 2026-11-30
 - 2026-11-30: Model a 5-HT2A agonist effect alone, mimicking a psychedelic (1.3). 5-HT1A left out for now.
 - 2026-11-30: The 5-HT2A effect acts mainly on the apical tuft (1.6); other sites tested later as variants. Basis: Liu & Aghajanian 2008 (upper bound), consistent with the hypothesis paper; not settled (Aghajanian & Marek 1997 hot spots peak at layers IV/Va).
