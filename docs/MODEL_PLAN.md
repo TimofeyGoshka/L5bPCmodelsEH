@@ -19,7 +19,7 @@ Links were found by search or from the base review's reference list; check detai
 | # | Decision | Status |
 |---|---|---|
 | 1.1 | Cell model: Hay et al. 2011 | known |
-| 1.2 | Is Hay a fair ET stand-in (input resistance, HCN response, dendritic arbor)? | open |
+| 1.2 | Is Hay a fair ET stand-in (input resistance, HCN response, dendritic arbor)? | known (see decisions 1.2) |
 | 1.3 | 5-HT2A agonist alone mimicking the psychedelics like psilocin | known |
 | 1.4 | 1.4: First implementation: scale Im in the apical tuft sections by a factor that falls as a_post rises (no new mod file). Test whether this gives activity-dependent effects (more spikes under drive, little change at rest). Escalate only if the test fails: first a depolarizing cation conductance (NSCC, needs a new mod file), then optionally a persistent sodium boost (check first whether Hay’s mod folder has one). Carr 2002 reports sodium current reduction, so this is a variant, not a default. | partly known |
 | 1.5 | The effect placeholder is ~4 mV somatic depolarization in IT cells from Stephens et al. 2018 and there will be no dose mapping (the goal is to test if there will be any loop at all, so no specific does required) | known |
