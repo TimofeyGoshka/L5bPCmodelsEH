@@ -50,9 +50,6 @@ stated); references are slice recordings at 35-36 °C; the apical tuft was not t
 - 2026-11-30: Presynaptic (thalamic) effect set aside for now; the postsynaptic effect comes first.
 - 2026-11-30: Removed "Barkai et al. 2022" (untraceable); added Moberg & Takahashi 2022 instead.
 
-## 2026-11-26: ‘Barkai et al. 2022’ removed; untraceable in searches. 
-Added Moberg & Takahashi 2022 as the review for IT vs ET differences.”
-
 ## 2026-11-02: Phase 1 timebox extended; housekeeping
 Research questions 3 to 8 have not started and time is 3 h/week, so the end of Phase 1 moves from 2026-11-08 to 2026-12-13 (an estimate; revisit at the weekly review). Also decided: ISO dates throughout; session start/end prompt templates removed from PROJECT.md (not used); params table lives in `docs/params.md`; the PROJECT.md decision log is reduced to standing decisions, as decided on 2026-10-14.
 
