@@ -120,8 +120,7 @@ Every run saves its config, random seed and git commit hash with its results.
   5. Connections: not started
   6. Driving the network: not started
   7. Scale: not started
-
-- **Findings from the Hay mechanism check (2026-11-18):** the wrapper loads `L5PCbiophys3`. Im exists only in the apical dendrite and is nearly closed below about -50 mV, so scaling it alone cannot reproduce a resting depolarization. The mod set has no NMDA or AMPA synapse (only the current-based `epsp`) and no NSCC mechanism.
+  
 - **Blocked / open questions:**
 - **Next concrete task:** Start researching the decisions for component 2, from Barre et al. 2016.
 - **Housekeeping:**
