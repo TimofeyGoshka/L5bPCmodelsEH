@@ -30,7 +30,7 @@ Open points the paper itself leaves unresolved: the location of the postsynaptic
 
 ### Phase 0: Reset and framework _(done)_
 
-### Phase 1: Literature research _(timebox: 2026-10-16 to 2026-12-13; extended from 2026-11-08, see `docs/DECISIONS.md`)_
+### Phase 1: Literature research _(timebox: 2026-10-16 to 2027-01-31, see `docs/DECISIONS.md`)_
 Organized by questions. No conclusions drawn yet.
 
 1. **L5 cell models:** What does the Hay et al. model reproduce about apical-basal coupling and burst firing, and where does it fall short? How do ET cells differ from other L5 types? Are there better-suited models?
