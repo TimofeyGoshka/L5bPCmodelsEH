@@ -1,3 +1,12 @@
+## 2026-12-10 
+
+- Deleted the existing comutational work from research questions. Reason: this question will be answered in the process of researching anyways. 
+- Deleted the "Readouts and validation section" from model plan. Again, will be done anyways. 
+- Renamed the "Other types of cells" to "Network architecture" to match the PROJECT document. 
+- Finally finished the first question, will send it to Kristjan for one more review. It seems that now I can simulate the 5HT2a receptors on the Hay cell. 
+- Moving onto the Thalamic side. 
+- Also froze the params table. THe model plan is doing its work right now. 
+
 ## 2026-11-30
 - 2026-11-30: Model a 5-HT2A agonist effect alone, mimicking a psychedelic (1.3). 5-HT1A left out for now.
 - 2026-11-30: The 5-HT2A effect acts mainly on the apical tuft (1.6); other sites tested later as variants. Basis: Liu & Aghajanian 2008 (upper bound), consistent with the hypothesis paper; not settled (Aghajanian & Marek 1997 hot spots peak at layers IV/Va).

@@ -34,13 +34,12 @@ Open points the paper itself leaves unresolved: the location of the postsynaptic
 Organized by questions. No conclusions drawn yet.
 
 1. **L5 cell models:** What does the Hay et al. model reproduce about apical-basal coupling and burst firing, and where does it fall short? How do ET cells differ from other L5 types? Are there better-suited models?
-2. **5-HT2A effects on L5 cells:** Which cell types, compartments, magnitudes, currents/receptors? Extract numbers into the params table with source and confidence.
+2. **5-HT2A effects on L5 cells:** Which cell types, compartments, magnitudes, currents/receptors? 
 3. **Thalamic side:** Which populations are relevant (higher-order, intralaminar)? What models exist for thalamic relay cells? What is known about their synapses onto layer 1 and about presynaptic 5-HT2A effects?
 4. **Architecture of the network:** Which neurons sit between L5 ET cells and the thalamic populations? How do we simulate the flow of information between these populations, and how do we simulate interneurons correctly?
 5. **Connections:** How should the neurons be connected to each other? Include synaptic conductance values (in µS), checked against the literature.
-6. **Existing computational work:** What has already been modelled on apical drive and thalamocortical loops? What can be reused rather than built?
-7. **Driving the network:** What type of input should be used?
-8. **Scale:** Given in-degrees from questions 3-5 and the input model from question 7, how many simulated cells does each level of the ladder need?
+6. **Driving the network:** What type of input should be used?
+7. **Scale:** Given in-degrees from questions 3-5 and the input model from question 7, how many simulated cells does each level of the ladder need?
 
 **Outputs:** a note per paper in `docs/literature/`, a params table (`docs/params.md`) with sources and confidence, a gap list, and a one-page answer to *"what can this model test that isn't already known?"*
 
@@ -111,26 +110,21 @@ Every run saves its config, random seed and git commit hash with its results.
 ## 7. Status _(update at the end of each session)_
 
 - **Current phase:** 1 (Literature research)
-- **Last updated:** 2026-11-30
-- **Timebox for Phase 1:** until 2026-12-13 (extended from 2026-11-08)
+- **Last updated:** 2026-12-10
+- **Timebox for Phase 1:** until 2027-01-31 (extended 2 times)
 - **Phase 1 progress** (numbering follows section 4; details in `docs/literature/`):
   1. L5 cell models: done. Hay et al. 2011 reviewed, alternatives reviewed, Hay retained.
-  2. 5-HT2A effects on L5 cells: in progress. Read: Jakab & Goldman-Rakic 1998, Stephens et al. 2018, Liu & Aghajanian 2008, Aghajanian & Marek 1997, Shao et al. 2025, and the hypercontextualisation paper in full. Tuft chosen as the primary site of the effect (working assumption). No millivolt value for 5-HT2A excitation in ET cells found; Shao 2025 gives calcium and firing increases in a subset of PT cells. Remaining priority reading: systematic review of psychedelic electrophysiology, Avesar & Gulledge 2012.
+  2. 5-HT2A effects on L5 cells: done. Sent to review by Kristjan. 
   3. Thalamic side: not started. First paper: Barre et al. 2016.
   4. Architecture of the network: not started
   5. Connections: not started
-  6. Existing computational work: not started
-  7. Driving the network: not started
-  8. Scale: not started
-- **One-pager:** v1 is a decision map with seven components. Component 1 (L5 ET cell with its 5-HT2A effect) has its decisions drafted. Components 2 to 7 have reading but no decisions yet. Hypothesis, limitations and predictions sections are stubs.
+  6. Driving the network: not started
+  7. Scale: not started
+
 - **Findings from the Hay mechanism check (2026-11-18):** the wrapper loads `L5PCbiophys3`. Im exists only in the apical dendrite and is nearly closed below about -50 mV, so scaling it alone cannot reproduce a resting depolarization. The mod set has no NMDA or AMPA synapse (only the current-based `epsp`) and no NSCC mechanism.
 - **Blocked / open questions:**
-  - How to simulate the 5-HT2A effect on the cell: which of Stephens' effectors to include, given the Im finding above. May require our own `.mod` files (NMDA synapse, possibly NSCC or a Kv7-like channel), compiled alongside Hay's without modifying `thirdparty/hay2011/`.
-  - Spatial weighting profile of the effect: proximal trunk staining (Jakab & Goldman-Rakic 1998) vs distal tuft (Aghajanian & Marek; Liu & Aghajanian; later work on distal receptors). Proposed handling: document both profiles with sources in Phase 1, treat them as model variants in Phase 2.
-- **Next concrete task:** Measure Hay's input resistance and sag from the wrapper and compare with ET reference values (Stephens et al. 2014) to close 1.2. Then decide 1.4 (effector set) and 1.5 (target for the effect size). Then write the decisions for component 2, starting from Barre et al. 2016.
+- **Next concrete task:** Start researching the decisions for component 2, from Barre et al. 2016.
 - **Housekeeping:**
-  - Re-check the spine and presynaptic claims in the Jakab note against the paper.
-  - Clean the Hay note (stray "[cite: 1]", unverified list of studies that adapt the Hay template, and the 27-spike number, which comes from the demo rather than the paper).
   
 ## 8. Standing decisions _(current only; history and reasoning in `docs/DECISIONS.md`)_
 
@@ -141,7 +135,7 @@ Every run saves its config, random seed and git commit hash with its results.
 - **Mechanisms** load once per process; run `BAC_firing.hoc` directly, not from the mosinit panel.
 - **Integration:** protocols use CVode like the original hoc scripts; revisit fixed step for the network phase.
 - **Research plan:** includes connectivity between neurons and L5-to-thalamus connections (questions 4 and 5).
-- **Phase 1 timebox:** ends 2026-12-13.
+- **Phase 1 timebox:** ends 2027-01-31
 - **Conventions:** ISO dates; params table in `docs/params.md`.
 
 ---

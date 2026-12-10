@@ -86,10 +86,21 @@ def run_soma_current_step(
     v_init=-80.0,
     dt=0.025,
     spike_threshold=0.0,
+    cvode=True,
+    atol=1e-4,
+    record_dt=0.025,
 ):
     """Inject a somatic current step and record the somatic voltage.
 
-    Uses a fixed time step (dt) so runs are repeatable.
+    Integration:
+      cvode=True (default): variable time step with absolute tolerance `atol`.
+        Output is sampled on a uniform grid of `record_dt` ms (interpolated by
+        NEURON), so t is evenly spaced and spike times are resolved to record_dt.
+      cvode=False: fixed time step `dt` (the previous behaviour); output is
+        sampled every `dt`.
+    The result depends slightly on the integrator and on atol, so re-check
+    spike counts (tests/test_baseline.py) after switching.
+
     Returns (t, v, spike_times) as numpy arrays (ms, mV, ms).
     Spikes are upward crossings of spike_threshold.
     """
@@ -100,11 +111,18 @@ def run_soma_current_step(
     stim.dur = dur_ms
     stim.amp = amp_nA
 
-    t_vec = h.Vector().record(h._ref_t)
-    v_vec = h.Vector().record(soma._ref_v)
+    cv = h.CVode()
+    if cvode:
+        cv.active(1)
+        cv.atol(atol)
+        t_vec = h.Vector().record(h._ref_t, record_dt)
+        v_vec = h.Vector().record(soma._ref_v, record_dt)
+    else:
+        cv.active(0)
+        h.dt = dt
+        t_vec = h.Vector().record(h._ref_t)
+        v_vec = h.Vector().record(soma._ref_v)
 
-    h.CVode().active(0)
-    h.dt = dt
     h.tstop = tstop_ms
     h.v_init = v_init
     h.run()
