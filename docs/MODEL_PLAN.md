@@ -46,6 +46,7 @@ Links were found by search or from the base review's reference list; check detai
 | Dendritic calcium and behavioural state (bioRxiv 2026) | P3 | 1.7 | https://www.biorxiv.org/content/10.64898/2026.07.16.738983.full.pdf |
 | Weber & Andrade 2010; Béïque et al. 2007; Muir 2024; Schmitz 2025; Wang 2025; Martin & Nichols 2016 | lead | 1.3, 1.4, 1.6 | find full references in the base review |
 
+
 ### Component 2: Thalamic cells with their presynaptic 5-HT2A effect
 **Working assumption:** the thalamic component closes the apical thalamocortical loop with L5 ET (5LP) cells and increases glutamate onto their layer 1 apical dendrites under 5-HT2A agonism, while keeping thalamic single-cell biophysics minimal (reduced spiking model rather than a full multicompartmental relay cell).
 
