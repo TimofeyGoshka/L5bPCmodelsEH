@@ -47,15 +47,32 @@ Links were found by search or from the base review's reference list; check detai
 | Weber & Andrade 2010; Béïque et al. 2007; Muir 2024; Schmitz 2025; Wang 2025; Martin & Nichols 2016 | lead | 1.3, 1.4, 1.6 | find full references in the base review |
 
 ### Component 2: Thalamic cells with their presynaptic 5-HT2A effect
-**Decisions:** *(to be written next)*
+**Working assumption:** the thalamic component closes the apical thalamocortical loop with L5 ET (5LP) cells and increases glutamate onto their layer 1 apical dendrites under 5-HT2A agonism, while keeping thalamic single-cell biophysics minimal (reduced spiking model rather than a full multicompartmental relay cell).
+
+**Exit criteria (when Question 3 / Component 2 is done):**
+- **Population & loop role chosen:** we can name which thalamic population represents the loop partner, how L5 ET drives it, and whether it acts solely as a local loop partner or also models divergent contextual broadcasting.
+- **Thalamic neuron model picked:** we have selected the specific simplified spiking formulation (e.g., EIF, AdEx, Izhikevich, or another reduced model) and know how it couples with the Hay cell in NEURON.
+- **Mechanism 2 / glutamate rule specified:** we have defined how elevated apical glutamate / presynaptic 5-HT2A is modeled (separating synaptic/release efficacy from thalamic firing rate), backed by empirical numbers in literature notes and `docs/params.md`.
+- **Boundaries & mismatches logged:** we have recorded what is deferred to `docs/BACKLOG.md` or Questions 4–7, along with species/nucleus/model caveats.
+
+**Decisions**
+| # | Decision | Status |
+|---|---|---|
+| 2.1 | **Thalamic population & loop role:** Which thalamic population(s) do we represent (higher-order/LP/mediodorsal driven by L5 vs. midline/intralaminar carrying presynaptic 5-HT2A vs. a single lumped feedback relay population), how does L5 ET drive it (driver vs. modulator), and do we model only local loop closure back onto the L5 ET tuft or also divergent contextual broadcasting? | open |
+| 2.2 | **Thalamic neuron model:** Use a simplified spiking neuron model in NEURON rather than a full multicompartmental relay cell; pick the exact formulation (e.g., EIF, AdEx, Izhikevich, or another reduced model), its baseline firing/excitability parameters, and whether tonic firing suffices or burst-like output is required to sustain loop reverberation. | open |
+| 2.3 | **Mechanism 2 (presynaptic 5-HT2A & elevated apical glutamate):** How do we parameterize the thalamic / presynaptic 5-HT2A effect that increases glutamate around L5 ET (5LP) apical dendrites—distinguishing increased presynaptic release / synaptic efficacy (weight scaling, NMDA/GluN2B or slow/late EPSC spillover kinetics, activity gating) from increased thalamic spike/burst rate, and deciding whether 5-HT2A acts strictly at thalamocortical terminals or also shifts thalamic cell excitability? | open |
+| 2.4 | **Thalamic scope, inhibition & mismatches:** What is deferred to `docs/BACKLOG.md` or Questions 4–7 (e.g., thalamic reticular nucleus [TRN] inhibition, thalamic 5-HT1A/other receptors, network wiring/cell counts) vs. required for a stable baseline loop, and what species/nucleus/model caveats must be logged? | open |
 
 **Reading**
-| Paper | Status | Link |
-|---|---|---|
-| Barre et al. 2016, PNAS: presynaptic 5-HT2A, NMDA EPSC potentiation at thalamocortical synapses | **P1** | https://pmc.ncbi.nlm.nih.gov/articles/PMC4791007 |
-| Lambe & Aghajanian (found as 2001; title unchecked): thalamic terminals as the glutamate source | P2 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6763033 |
-| Sherman & Guillery 1996, 1998: layer 5 as driver input to higher-order thalamus | lead | |
-| Thalamic relay cell models | to search | |
+| Paper | Status | Feeds | Link |
+|---|---|---|---|
+| Barre et al. 2016, PNAS: presynaptic 5-HT2A, NMDA EPSC potentiation at thalamocortical synapses | **P1** | 2.1, 2.3 | https://pmc.ncbi.nlm.nih.gov/articles/PMC4791007 |
+| Lambe & Aghajanian 2001 (and 2006b): thalamic terminals as glutamate source, spillover & GluN2B-NMDA | P2 | 2.1, 2.3 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6763033 |
+| Sherman & Guillery 1996, 1998: layer 5 as driver input to higher-order thalamus | P2 | 2.1 | |
+| Rubio-Garrido et al. 2009; Roth et al. 2016: thalamic convergence and contextual projections to layer 1 | P3 | 2.1 | |
+| Simplified thalamic relay models in NEURON (e.g., EIF, AdEx, Izhikevich thalamocortical formulations) | to search | 2.2 | |
+| Inserra et al. 2021; Avram et al. 2022, 2024; Siegel et al. 2024 (from base review): higher-order vs. primary thalamic effects | lead | 2.1, 2.3, 2.4 | |
+
 
 ### Component 3: Architecture of the network 
 **Decisions:** *(to be written)*
