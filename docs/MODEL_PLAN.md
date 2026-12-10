@@ -8,7 +8,7 @@ Status of reading: **read** · **P1 / P2 / P3** (to read, in priority order) · 
 Links were found by search or from the base review's reference list; check details on the page before relying on them.
 
 ## 1. Hypothesis and justification
-5-HT2A agonism makes the apical dendrites of a subset of layer 5 ET cells more sensitive to their inputs (Mechanism 1). It also boosts glutamate release from thalamocortical terminals onto those apical dendrites by acting on presynaptic 5-HT2A receptors (Mechanism 2). Together this strengthens a loop: ET cell, then thalamus, then layer 1 apical tuft. The cell fires more, with more bursting, and its signal is broadcast widely as context to other cortical areas. The paper’s conclusion is that psychedelics change the relations between representations rather than the representations themselves.
+5-HT2A agonism makes the apical dendrites of a subset of layer 5 ET cells more sensitive to their inputs (Mechanism 1). It also boosts glutamate release from thalamocortical terminals onto those apical dendrites by acting on presynaptic 5-HT2A receptors (Mechanism 2). Together this strengthens a loop: ET cell, then thalamus, then layer 1 apical tuft. The cell fires more, with more bursting, and its signal is broadcast widely as context to other cortical areas.
 
 ## 2. Model plan by component
 
