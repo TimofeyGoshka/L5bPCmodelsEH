@@ -76,16 +76,7 @@ Links were found by search or from the base review's reference list; check detai
 
 **Reading:** in vivo L5 ET firing rates and input statistics: **to search**.
 
-### Component 6: Readouts and validation
-**Decisions:** what you measure to judge the hypothesis (Phase 2), and how you know the receptor effect is simulated correctly: factor 0 reproduces the baseline (27 spikes at 0.793 nA); the ~4 mV depolarization at full activation; other targets still open.
-
-**Reading**
-| Paper | Status | Link |
-|---|---|---|
-| Spindle & Thomas 2014: TCB-2 recurrent burst discharge in L5 cells | P2 | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4098732/ |
-| Shao et al. 2025 (see component 1) | **P1** | |
-
-### Component 7: Size
+### Component 6: Size
 **Decisions:** *(depends on components 2 to 5)*
 
 **Reading:** Potjans & Diesmann 2014; van Albada et al. 2015 (recalled from memory, **unverified**), plus a search for downscaling methods.
