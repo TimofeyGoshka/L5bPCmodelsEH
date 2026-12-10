@@ -57,7 +57,7 @@ Links were found by search or from the base review's reference list; check detai
 | Sherman & Guillery 1996, 1998: layer 5 as driver input to higher-order thalamus | lead | |
 | Thalamic relay cell models | to search | |
 
-### Component 3: Other cortical cells (interneurons and other pyramidal types)
+### Component 3: Architecture of the network 
 **Decisions:** *(to be written)*
 
 **Reading**
