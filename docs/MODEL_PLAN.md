@@ -19,12 +19,12 @@ Links were found by search or from the base review's reference list; check detai
 | # | Decision | Status |
 |---|---|---|
 | 1.1 | Cell model: Hay et al. 2011 | known |
-| 1.2 | Is Hay a fair ET stand-in (input resistance, HCN response, dendritic arbor)? | open |
+| 1.2 | keep Hay et al. 2011 (unmodified, thirdparty/hay2011/) as the L5 ET cell. At the soma it is ET-like in direction and in resting potential, but its input resistance is about half and its sag about 1.6-2x the mouse mPFC corticopontine (CPn) values. | known (see decisions 1.2) |
 | 1.3 | 5-HT2A agonist alone mimicking the psychedelics like psilocin | known |
-| 1.4 | 1.4: First implementation: scale Im in the apical tuft sections by a factor that falls as a_post rises (no new mod file). Test whether this gives activity-dependent effects (more spikes under drive, little change at rest). Escalate only if the test fails: first a depolarizing cation conductance (NSCC, needs a new mod file), then optionally a persistent sodium boost (check first whether Hay’s mod folder has one). Carr 2002 reports sodium current reduction, so this is a variant, not a default. | partly known |
-| 1.5 | The effect placeholder is ~4 mV somatic depolarization in IT cells from Stephens et al. 2018 and there will be no dose mapping (the goal is to test if there will be any loop at all, so no specific does required) | known |
+| 1.4 | Mechanism 1: reduce the intrinsic K⁺ brake Im in the apical tuft by a factor f that falls as a_post rises (f = 1 is baseline); no new mod file. Why: 2A effects are activity-gated (Stephens 2014, Figs 2, 5, 6), and in Hay Im is about 5% open at −50 mV (half-activation −35 mV; Hay Im.mod), so it acts mainly when the tuft is depolarised. The effector is an assumption: Stephens 2014 (Discussion) names M-like K⁺ currents and a cation conductance as candidates; Schmitz 2025 shows Gq dependence without identifying the channel; do not model the 2A-independent M-current increase of 25CN-NBOH (Wang 2025, Fig. 3). Calibration (replaces 1.5): on the single cell, drive the soma with DC current giving about 6 Hz baseline firing and measure the peak increase in instantaneous spike frequency over baseline, the measure used for CPn cells (Stephens 2014, Methods). Target +61 ± 14% (CPn cells with 2A excitation revealed after 5-HT1A block, 10 of 31 cells; Stephens 2014, Fig. 9B), the ET-side, 2A-only condition that matches 1.3. Set f once at the single-cell level, freeze it when thalamus and loop are added, and report loop results as a sweep over f with this value marked. Calibrate in firing gain, not in nA or mV, because Hay’s input resistance is 34–41 MΩ against about 77 MΩ for CPn cells (decision 1.2; Stephens 2014, Table 1). Test of form: drive tuft and, separately, basal input at three strengths (subthreshold, near threshold, suprathreshold) for several f values. Pass: (a) the calibrated f gives +47 to +75% (within one SEM of the target); (b) no added spikes and no depolarisation under subthreshold drive (Stephens 2014, Fig. 5); (c) f = 1 reproduces the baseline (27 spikes at 0.793 nA); (d) larger effect for tuft than basal drive (hypercontextualisation paper). Escalate only if (a) or (b) fails: a cation conductance (NSCC, new mod file; candidate in Stephens 2014), then a persistent Na⁺ boost, as a variant only (Carr 2002, as cited in Stephens 2014 and Wang 2025, reports Na⁺ current reduction).| partly known |
+| 1.5 | Merged into 1.4.  | known |
 | 1.6 | The 5HT mainly acts on the apical tuft (Liu & Aghajanian 2008), other possibilities tested later. | known |
-| 1.7 | Steady state, because simulation is on a short time scale | known |
+| 1.7 | Steady state, because simulation is on a short time scale | assumption |
 | 1.8 | Hay is rat; the 5-HT data mix rat, mouse and primate; areas are mostly mPFC/frontal | known |
 
 **Reading**
@@ -57,7 +57,7 @@ Links were found by search or from the base review's reference list; check detai
 | Sherman & Guillery 1996, 1998: layer 5 as driver input to higher-order thalamus | lead | |
 | Thalamic relay cell models | to search | |
 
-### Component 3: Other cortical cells (interneurons and other pyramidal types)
+### Component 3: Architecture of the network 
 **Decisions:** *(to be written)*
 
 **Reading**
@@ -76,16 +76,7 @@ Links were found by search or from the base review's reference list; check detai
 
 **Reading:** in vivo L5 ET firing rates and input statistics: **to search**.
 
-### Component 6: Readouts and validation
-**Decisions:** what you measure to judge the hypothesis (Phase 2), and how you know the receptor effect is simulated correctly: factor 0 reproduces the baseline (27 spikes at 0.793 nA); the ~4 mV depolarization at full activation; other targets still open.
-
-**Reading**
-| Paper | Status | Link |
-|---|---|---|
-| Spindle & Thomas 2014: TCB-2 recurrent burst discharge in L5 cells | P2 | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4098732/ |
-| Shao et al. 2025 (see component 1) | **P1** | |
-
-### Component 7: Size
+### Component 6: Size
 **Decisions:** *(depends on components 2 to 5)*
 
 **Reading:** Potjans & Diesmann 2014; van Albada et al. 2015 (recalled from memory, **unverified**), plus a search for downscaling methods.
